@@ -1,10 +1,10 @@
 import logging
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from prometheus_fastapi_instrumentator import Instrumentator, metrics
 from pymongo.errors import PyMongoError
 
+from cors_config import add_cors_middleware
 from database import products_collection
 from routes import internal, products
 
@@ -12,12 +12,7 @@ logger = logging.getLogger("catalog-service")
 
 app = FastAPI(title="Sports Store — Catalog Service")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+add_cors_middleware(app)
 
 app.include_router(products.router, prefix="/api")
 app.include_router(internal.router, prefix="/api")
